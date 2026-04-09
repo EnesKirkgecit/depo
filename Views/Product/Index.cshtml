@@ -1,0 +1,45 @@
+@model List<DepoApp.Models.Product>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📦 Depo Yönetimi</h2>
+        <a href="/Product/Create" class="btn btn-primary">+ Yeni Ürün</a>
+    </div>
+
+    <!-- 🔍 ARAMA -->
+    <form method="get" class="mb-4">
+        <div class="input-group shadow-sm">
+            <input type="text" name="search" class="form-control" placeholder="Ürün ara...">
+            <button class="btn btn-dark">Ara</button>
+        </div>
+    </form>
+
+    <!-- 📦 ÜRÜNLER -->
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg border-0 h-100">
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@item.Ad</h5>
+
+                        <p class="text-muted mb-2">@item.Tur</p>
+
+                        <span class="badge bg-success">Adet: @item.Adet</span>
+                        <span class="badge bg-info text-dark">Ağırlık: @item.Agirlik</span>
+                        <span class="badge bg-secondary">Renk: @item.Renk</span>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between">
+                        <a href="/Product/Edit/@item.Id" class="btn btn-warning btn-sm">Düzenle</a>
+                        <a href="/Product/Delete/@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

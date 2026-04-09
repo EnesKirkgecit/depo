@@ -1,0 +1,39 @@
+@model DepoApp.Models.Product
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">✏️ Ürün Düzenle</h3>
+
+        <form method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label>Ad</label>
+                <input asp-for="Ad" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Tür</label>
+                <input asp-for="Tur" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Adet</label>
+                <input asp-for="Adet" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Ağırlık</label>
+                <input asp-for="Agirlik" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Renk</label>
+                <input asp-for="Renk" class="form-control" />
+            </div>
+
+            <button class="btn btn-primary">Güncelle</button>
+            <a href="/Product" class="btn btn-secondary">Geri</a>
+        </form>
+    </div>
+</div>
